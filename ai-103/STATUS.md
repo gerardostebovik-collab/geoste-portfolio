@@ -116,6 +116,48 @@ the item3 colour flaw moving from `[observed]` to `[content]`, 40/45 then
 a stated limit.)*
 ---
 
+## Lifecycle
+
+*Added 2026-12-01 at Overlord's request (inbox-iip.md, "## 2026-11-09
+lifecycle request"). Gerard chose **Done when** and the API line from three
+options each (Dec 1 check-in). Claude drafted Maintenance, Harvest and
+Resume note; they stand until Gerard changes them.*
+
+- **State:** Active. Moves to **Maintenance** when both Done-when items are
+  checked.
+- **Done when** (Gerard, 2026-12-01; the AI-103 exam is NOT part of it):
+  1. Both write-ups are published as links to their GitHub copy: each draft's
+     "STILL OPEN BEFORE PUBLISHING" items done (an "On this page" list,
+     evidence paths as GitHub links), a summary card per write-up on the
+     site's AI page, and the four stale "Phase 2 in progress" lines fixed (in
+     the Todoist task). One session, about 1.5-2 h. The CI runner check
+     rides the same push.
+  2. Row 10 closed: gate test on or after Mon Dec 7, 08:41 Phoenix, then
+     direct assignment (Todoist, about 40 min).
+- **Classic Foundry Agent APIs** (Gerard, 2026-12-01): **not migrating.**
+  They retire 2027-03-31; after that the M7 orchestrator and the Function's
+  agent path stop working. The write-ups describe what was built and
+  measured, which stays true. Revisit only if AI-103 resumes. Todoist task
+  closed.
+- **Maintenance** (what still recurs): the monthly Front Door certificate
+  check (Todoist, every 1st; the real action is the ostebovik.net
+  revalidation window, about Feb 1, 2027, about 20 min); the VS Enterprise
+  risk (if the benefit ends, the public site goes down until moved; Todoist
+  backlog). Trigger to act: the certificate shows "Pending Revalidation", or
+  the subscription benefit changes.
+- **Turn off at the Maintenance switch** (to fill in that day): the Sunday
+  punch-list scheduled task (keep or narrow it to the certificate check);
+  the Todoist "IIP — AI-103 Punch List" project (archive, keeping the
+  monthly certificate task live somewhere); each Azure resource in
+  `rg-iip-dev-wus-01` kept or deleted, with its monthly cost.
+- **Harvest:** the two write-ups (GitHub, linked from ostebovik.net's AI
+  page); the AI-103 Flashcards page; this file and `phase2-orientation.md`
+  as the record.
+- **Resume note:** start when AI-103 leaves beta: retake the official
+  practice assessment (`aka.ms/AI103-PA`, AI Skills Navigator), then read
+  "## Current next action" (the paused study loop and its "Don't redo"
+  list). The classic Agent API decision gets reopened then.
+
 ## Current next action
 
 **Next action (replaced 2026-11-09): the write-ups' publish prep is the main
@@ -862,6 +904,31 @@ scanning a page of search results.
 ---
 
 ## Session log
+
+### Session — December 1, 2026 (about 30 min) — check-in: finish line set without the exam; reach test dropped; API migration declined
+
+**Attribution:** Claude read STATUS.md, the Overlord files and Todoist, traced
+the two Overlord items, drafted the Lifecycle section and made the Todoist
+and inbox edits. Gerard made the three decisions. No code or Azure resource
+changed.
+
+- **Why Gerard didn't recognise two Overlord items** (his question). The
+  **site reach test** was Claude's idea: one line in the Oct 16 entry
+  ("Re-test: application dates with the link, then Q4/Q5 a week later").
+  Overlord made it a dependency and asked about it in HUB.md for seven
+  reviews; Gerard never set it up. The **publish prep** is Gerard's Nov 9
+  choice, but the repeats came from the Sunday punch-list task carrying it
+  for five weeks with no IIP session since Nov 9. **Lesson (Claude):**
+  questions written only into HUB.md and inbox files don't reach Gerard;
+  counting them as "asked and ignored" overstates it.
+- **Decisions (Gerard):** site reach test **dropped**; **Done when** = write-ups
+  published + Row 10 closed, no exam (see "## Lifecycle"); classic Agent API
+  migration **declined**.
+- **Todoist:** the API-migration task completed with the decision; the D:
+  move task's facts updated (closes three inbox items); a note on the
+  publish-prep task that it is now Done-when item 1.
+- **Not done here:** the Dec 1 Front Door certificate check (Gerard, 2 min,
+  portal).
 
 ### Session — November 9, 2026 (about 1 h) — course-correct: AI-103 study paused; the write-ups become the main work; punch list cut to an active list plus one backlog
 
