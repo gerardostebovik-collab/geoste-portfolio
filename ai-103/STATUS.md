@@ -124,14 +124,17 @@ options each (Dec 1 check-in). Claude drafted Maintenance, Harvest and
 Resume note; they stand until Gerard changes them.*
 
 - **State:** Active. Moves to **Maintenance** when both Done-when items are
-  checked.
+  checked. *(2026-12-09: item 1 done; only item 2, Row 10, is left.)*
 - **Done when** (Gerard, 2026-12-01; the AI-103 exam is NOT part of it):
   1. Both write-ups are published as links to their GitHub copy: each draft's
      "STILL OPEN BEFORE PUBLISHING" items done (an "On this page" list,
      evidence paths as GitHub links), a summary card per write-up on the
      site's AI page, and the four stale "Phase 2 in progress" lines fixed (in
      the Todoist task). One session, about 1.5-2 h. The CI runner check
-     rides the same push.
+     rides the same push. **DONE 2026-12-09** (see that session entry):
+     published as `phase2-writeup.md` and `m7-writeup.md` (renamed from
+     `-draft.md`), with two cards on `/ai-foundry/`. The CI runner check is
+     read from this push's run (result in that entry).
   2. Row 10 closed: gate test on or after Mon Dec 7, 08:41 Phoenix, then
      direct assignment (Todoist, about 40 min).
 - **Classic Foundry Agent APIs** (Gerard, 2026-12-01): **not migrating.**
@@ -159,6 +162,14 @@ Resume note; they stand until Gerard changes them.*
   list). The classic Agent API decision gets reopened then.
 
 ## Current next action
+
+**Updated 2026-12-09:** Done-when item 1 is done (the write-ups are
+published; see "## Lifecycle" and the Dec 9 session entry). **Next: Row 10**,
+Done-when item 2. Its time came Mon Dec 7, 08:41 Phoenix: re-run S1 (2 min),
+then S2 and S3 if it reads `Suspended` or `Deleted`
+(`D:\claude\iip\working\steps.md`). When Row 10 closes, the IIP moves to
+Maintenance (fill in "Turn off at the Maintenance switch" that day). The
+paragraphs below are the record up to Dec 1.
 
 **Next action (replaced 2026-11-09): the write-ups' publish prep is the main
 IIP work, and AI-103 study is PAUSED** (Gerard, Nov 9; see the Nov 9 session
@@ -242,8 +253,9 @@ redo:** the gap map's coverage marks (verified against the code at
 `90a7109`); the Responsible AI and Build agents quizzes and their
 re-ratings; the span content-recording check (closed Oct 21).
 
-**The write-ups (`phase2-writeup-draft.md`, `m7-writeup-draft.md`): the main
-IIP work since 2026-11-09** (until then "in parallel" with study).
+**The write-ups (`phase2-writeup-draft.md`, `m7-writeup-draft.md`; renamed
+`phase2-writeup.md` and `m7-writeup.md` on 2026-12-09, and older mentions in
+this file keep the old names): the main IIP work since 2026-11-09** (until then "in parallel" with study).
 Nothing waits on outside readers since Oct 24, and Gerard's "In short",
 Claude's critique of it and C9's closing lines are all done (Oct 26). Next
 is the joint push: the publish prep in each draft's header under "STILL OPEN
@@ -386,9 +398,10 @@ sign-ins asked for MFA afterwards. Marker moved to "Phase 2 complete".]
   service-principal sections once the beta report resumes.
 - **New Oct 8 (Todoist):** ~~delete `AzSvcAdmin@ostebovik.net` on Oct 22 if
   nothing complained;~~ [Done 2026-10-22, Gerard: deleted, in Deleted users
-  until about Nov 21.] migrate off the **classic Foundry Agent Service APIs**
+  until about Nov 21.] ~~migrate off the **classic Foundry Agent Service APIs**
   before 2027-03-31 (Microsoft's notice, tracking ID HYJP-QGZ; first step due
-  Dec 1).
+  Dec 1).~~ [Declined 2026-12-01, Gerard: not migrating; see "## Lifecycle".
+  Struck 2026-12-09 from the Overlord inbox item of Dec 6.]
 
 **Open observation, not chased:** every host start on Sep 29 logged its
 `QueuesOptions` trace **twice, about 30 s apart** (15:48:48/15:49:19Z and
@@ -904,6 +917,60 @@ scanning a page of search results.
 ---
 
 ## Session log
+
+### Session — December 9, 2026 — Done-when item 1: the write-ups published, the AI page brought up to date
+
+**Attribution:** Gerard asked whether the existing work could be posted before
+a recruiter call (Delinea, Advanced Support Engineer II, Dec 10). He made the
+four decisions below, approved the site wording, ran the git commands and
+pushed. Claude checked what was already public, made the file edits, wrote
+the card and status wording, and wrote this entry.
+
+- **What was already true (Claude, checked logged out):** both write-ups were
+  public on GitHub `main` at `1a3d594`. GitHub hides the HTML-comment header,
+  so the STILL OPEN and OUTSIDE READERS notes don't show. What was missing
+  was on the site: no link to either write-up, and `/ai-foundry/` still read
+  "Phase 2 — Currently building" and "drafted and in review".
+- **Decisions (Gerard):** do the full Done-when item 1 now; rename both files
+  to drop `-draft`; the Phase 2 card goes first (closest to the Delinea role:
+  identity, RBAC and the troubleshooting case studies); keep the front-page
+  hero line ("Security and Identity specializations planned next") as is.
+- **Write-ups:** renamed `phase2-writeup.md` and `m7-writeup.md` (`git mv`).
+  Each has an "On this page" list (GitHub-style anchors, case studies and
+  decisions nested), and its evidence table's paths are now relative GitHub
+  links, with commits linked to their commit pages. Every linked path and all
+  14 commits were checked against `main` before the push. **Fixed in
+  passing:** M7's "Full session log" row pointed to `STATUS.md` (Sep 2-16),
+  but those entries moved to `STATUS-archive-m7.md`; the row now links there.
+  The headers' STILL OPEN items are marked done, and their cross-references
+  use the new names.
+- **Site:** front-page AI card ("Phase 2 under way" replaced; link now "View
+  the project"); `/ai-foundry/`: hero stat "7 Phase 2 milestones complete",
+  the status banner rewritten, a new "01 Write-ups" section with the two
+  cards (Phase 2 first), a line under the milestone list pointing M10-M14 to
+  the Phase 2 write-up (that list stops at M9), and the footer. Sections
+  renumbered 01-03. `/ai-103/*` stays 404 (Nov 9 decision).
+- **ISC2 CC on the front page** (Gerard, raised from the job-search prep for
+  the Delinea call, a security company): the eyebrow and the "Holds the..."
+  paragraph now name Certified in Cybersecurity (CC). Before this they named
+  only AZ-900 and AZ-104, though the stat "3 Certifications earned" already
+  counted CC and `/resume/` lists it (ISC2, 10/2025). `/ai-foundry/`'s "2
+  Certs already earned" now reads 3, to match, and its hero sentence adds
+  "alongside ISC2's Certified in Cybersecurity (CC)" (kept out of the
+  "follow-on to AZ-900 and AZ-104" clause, because AI-103 doesn't follow
+  from CC). **Deferred:** `og-card.png` and its `og:image:alt` text on 8
+  pages still list AZ-900, AZ-104 and AI-103 only (Todoist backlog).
+- **Overlord inbox:** the 2026-12-06 item (the classic Agent API clause in
+  "## Current next action") is closed: the clause is struck with a pointer to
+  "## Lifecycle".
+- **Nov 14 site-visitors notes** (`D:\claude\iip\results\2026-11-14-site-visitors-notes.md`,
+  never logged here): Query A, Nov 7-14, showed 10 page views, 7 of them
+  crawlers and 3 outside visitors, all front page only. Query B (Front Door
+  access log) was never run. The front-page card reorder idea was left as is
+  today: Identity is already first, which suits an identity-security role.
+- **CI runner check** (rides this push): see `D:\claude\iip\working\results.txt`
+  for this date.
+- **Not done here:** Row 10 (now runnable, about 40 min).
 
 ### Session — December 1, 2026 (about 30 min) — check-in: finish line set without the exam; reach test dropped; API migration declined
 

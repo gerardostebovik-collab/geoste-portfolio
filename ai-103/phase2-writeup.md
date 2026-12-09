@@ -2,7 +2,7 @@
 
 <!--
 DRAFT, NOT FOR PUBLICATION. First draft written 2026-10-13.
-Goes up in one joint push with the M7 write-up (m7-writeup-draft.md), after
+Goes up in one joint push with the M7 write-up (m7-writeup.md), after
 outside readers. /ai-103/* returns 404 on ostebovik.net
 (staticwebapp.config.json), so pushing this file does not publish it.
 
@@ -84,10 +84,12 @@ history.
 - ~~Case study 1, "Root cause": a stray drafting sentence~~ REMOVED
   2026-10-14 (found by Claude; Gerard approved). It wasn't in what the outside
   readers saw.
-- At publish time: an "On this page" link list, and the evidence table's
-  repo-relative paths turned into GitHub links.
+- ~~At publish time: an "On this page" link list, and the evidence table's
+  repo-relative paths turned into GitHub links.~~ DONE 2026-12-09 (Claude made the edits;
+  Gerard approved the push): both added; the file renamed from
+  phase2-writeup-draft.md, and linked from the site's AI page.
 
-OUTSIDE READERS (shared with m7-writeup-draft.md; recorded by Claude
+OUTSIDE READERS (shared with m7-writeup.md; recorded by Claude
 2026-10-14). Gerard emailed five people on 2026-10-13. Each got only the two
 "In short" sections (M7 and Phase 2, with the pre-Oct-14 wording) and five
 questions. Readers are not named here, because this repo is public.
@@ -169,6 +171,25 @@ questions. Readers are not named here, because this repo is public.
     and in whose voice.~~ Decided 2026-10-20 (Option A, his own voice); done
     2026-10-26 (see GERARD'S "IN SHORT" above).
 -->
+
+**On this page**
+
+- [In short](#in-short)
+- [Terms used on this page](#terms-used-on-this-page)
+- [What was built](#what-was-built)
+- [Case studies](#case-studies)
+  - [1. The alert that fired but never emailed (M14)](#1-the-alert-that-fired-but-never-emailed-m14)
+  - [2. The failed upload that couldn't be released (M11)](#2-the-failed-upload-that-couldnt-be-released-m11)
+  - [3. The right role at the wrong scope (M11)](#3-the-right-role-at-the-wrong-scope-m11)
+  - [4. The deployment preview whose "noise" would have wiped real settings (M8)](#4-the-deployment-preview-whose-noise-would-have-wiped-real-settings-m8)
+  - [5. "No keys": what the code does versus what the account still allows (M10)](#5-no-keys-what-the-code-does-versus-what-the-account-still-allows-m10)
+  - [6. The SDK that doesn't trace its own tools (M14)](#6-the-sdk-that-doesnt-trace-its-own-tools-m14)
+- [Smaller findings worth recording](#smaller-findings-worth-recording)
+- [Known limits, stated plainly](#known-limits-stated-plainly)
+- [Lessons worth keeping](#lessons-worth-keeping)
+- [After Phase 2](#after-phase-2)
+- [How this was built](#how-this-was-built)
+- [Evidence](#evidence)
 
 ## In short
 
@@ -694,17 +715,17 @@ say.
 
 | What | Where |
 |---|---|
-| The what-if register (M8 onward) | `infrastructure/iip/README.md` |
-| All Bicep | `infrastructure/iip/` |
-| RBAC model, rows 1-18 | `phase2-rbac-model-draft.md` |
-| Keyless migration | `aa96bea` (12 call sites); `fcc55b6` (M3) |
-| The Function's code | `function/` (first built in `b713df9`) |
-| Private networking, built state | `evidence/m12-networking/`; `m12-prep.md` |
-| Conditional Access policies, exported | `evidence/m13-conditional-access/`; `phase2-conditional-access-spec-draft.md` |
-| First GitHub deploy over OIDC | `fd02de9`; `.github/workflows/iip-function-deploy.yml` |
-| Tracing | `8b4dce6`; `function/tracing.py`; `evidence/m14-tracing/` |
-| Regression uploads (item4) | `scripts/results/*_function_item4_*.json` (CA001 On; M12 stages 2 and 3; teardown; OIDC; tracing; keys off) |
-| Key authentication off (case study 5) | `infrastructure/iip/modules/foundry.bicep`; `infrastructure/iip/README.md`, "Keys off" |
-| Case study 1 (alerts) | `m14-prep.md`, Part 2 and "the delivery fault" |
-| Case study 6 (tracing) | `m14-prep.md`, Part 3, "the build and the run" |
-| Full session log | `STATUS.md` (the Phase 2 entries) |
+| The what-if register (M8 onward) | [`infrastructure/iip/README.md`](infrastructure/iip/README.md) |
+| All Bicep | [`infrastructure/iip/`](infrastructure/iip/) |
+| RBAC model, rows 1-18 | [`phase2-rbac-model-draft.md`](phase2-rbac-model-draft.md) |
+| Keyless migration | [`aa96bea`](https://github.com/geostebovik/geoste-portfolio/commit/aa96bea) (12 call sites); [`fcc55b6`](https://github.com/geostebovik/geoste-portfolio/commit/fcc55b6) (M3) |
+| The Function's code | [`function/`](function/) (first built in [`b713df9`](https://github.com/geostebovik/geoste-portfolio/commit/b713df9)) |
+| Private networking, built state | [`evidence/m12-networking/`](evidence/m12-networking/); [`m12-prep.md`](m12-prep.md) |
+| Conditional Access policies, exported | [`evidence/m13-conditional-access/`](evidence/m13-conditional-access/); [`phase2-conditional-access-spec-draft.md`](phase2-conditional-access-spec-draft.md) |
+| First GitHub deploy over OIDC | [`fd02de9`](https://github.com/geostebovik/geoste-portfolio/commit/fd02de9); [`.github/workflows/iip-function-deploy.yml`](../.github/workflows/iip-function-deploy.yml) |
+| Tracing | [`8b4dce6`](https://github.com/geostebovik/geoste-portfolio/commit/8b4dce6); [`function/tracing.py`](function/tracing.py); [`evidence/m14-tracing/`](evidence/m14-tracing/) |
+| Regression uploads (item4) | `*_function_item4_*.json` in [`scripts/results/`](scripts/results/) (CA001 On; M12 stages 2 and 3; teardown; OIDC; tracing; keys off) |
+| Key authentication off (case study 5) | [`infrastructure/iip/modules/foundry.bicep`](infrastructure/iip/modules/foundry.bicep); [`infrastructure/iip/README.md`](infrastructure/iip/README.md), "Keys off" |
+| Case study 1 (alerts) | [`m14-prep.md`](m14-prep.md), Part 2 and "the delivery fault" |
+| Case study 6 (tracing) | [`m14-prep.md`](m14-prep.md), Part 3, "the build and the run" |
+| Full session log | [`STATUS.md`](STATUS.md) (the Phase 2 entries) |

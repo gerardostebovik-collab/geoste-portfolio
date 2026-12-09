@@ -256,6 +256,75 @@
     border-top: 1px solid var(--black-border);
   }
 
+  /* ── Write-ups ── */
+  .writeup-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .writeup-card {
+    background: var(--black-card);
+    border: 1px solid var(--black-border);
+    border-left: 3px solid var(--orange);
+    padding: 1.4rem 1.5rem;
+    border-radius: 2px;
+  }
+
+  .writeup-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 0.5rem;
+  }
+
+  .writeup-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.25rem;
+    line-height: 1.25;
+    margin-bottom: 0.6rem;
+  }
+
+  .writeup-text {
+    color: var(--cream-dim);
+    font-size: 0.92rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .writeup-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+  }
+
+  .writeup-tags span {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--cream-muted);
+    border: 1px solid var(--black-border);
+    padding: 0.15rem 0.5rem;
+    border-radius: 2px;
+  }
+
+  .writeup-link {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--orange);
+    text-decoration: none;
+  }
+
+  .writeup-link:hover { text-decoration: underline; }
+
+  .milestone-note {
+    font-size: 0.85rem;
+    color: var(--muted-light);
+    margin-top: 1.25rem;
+  }
+
   /* ── Milestones ── */
   .milestone-list {
     display: flex;
@@ -391,12 +460,13 @@
       real vector index, responsible-AI evaluation, and a single orchestrator agent
       that checks its own drafts with an evaluator tool and a computer-vision audit
       tool. Built while studying for AI-103 (Developing AI Apps and Agents on
-      Azure), the associate-level follow-on to AZ-900 and AZ-104, both already earned.
+      Azure), the associate-level follow-on to AZ-900 and AZ-104, both already earned,
+      alongside ISC2's Certified in Cybersecurity (CC).
     </p>
     <div class="hero-stats">
       <div class="stat"><span class="stat-value">8</span><span class="stat-label">Phase 1 milestones complete</span></div>
-      <div class="stat"><span class="stat-value">Phase 2</span><span class="stat-label">Currently building</span></div>
-      <div class="stat"><span class="stat-value">2</span><span class="stat-label">Certs already earned</span></div>
+      <div class="stat"><span class="stat-value">7</span><span class="stat-label">Phase 2 milestones complete</span></div>
+      <div class="stat"><span class="stat-value">3</span><span class="stat-label">Certs already earned</span></div>
     </div>
   </section>
 
@@ -404,11 +474,11 @@
     <div class="status-banner-inner">
       <div class="status-banner-dot"></div>
       <p>
-        <strong>This is an honest, in-progress snapshot</strong> — not a finished
-        project writeup. The full treatment (architecture diagrams, expandable project
-        detail, security write-up) is drafted and in review, and publishes once Phase 2
-        is far enough along to go out with it. Until then, this page tracks real
-        milestone status, updated as work happens.
+        <strong>Both build phases are complete.</strong> Phase 1 built the agent;
+        Phase 2 deployed it to Azure with no keys in the code, a sign-in to see
+        results, and alerts when something breaks. The two write-ups below are the
+        full record: case studies, known limits stated plainly, and links to the
+        evidence in the public repository.
       </p>
     </div>
   </div>
@@ -416,6 +486,48 @@
   <section class="section">
     <div class="section-header">
       <span class="section-number">01</span>
+      <h2 class="section-title">Write-ups</h2>
+    </div>
+    <div class="writeup-grid">
+
+      <article class="writeup-card">
+        <div class="writeup-eyebrow">Phase 2 · Deploying the agent to Azure</div>
+        <h3 class="writeup-title">Taking the agent from a developer's machine to an app running in Azure</h3>
+        <p class="writeup-text">
+          Managed identities instead of keys, role assignments scoped to what each
+          identity needs, a queue-triggered Azure Function behind Entra sign-in, deploys
+          from GitHub over OIDC, and alerts and tracing. Private networking and Conditional
+          Access were built, proven and then deliberately rolled back. Six case studies are
+          written the way an engineer works a ticket: symptom, evidence, root cause, fix.
+        </p>
+        <div class="writeup-tags">
+          <span>Entra ID</span><span>RBAC</span><span>Managed identity</span><span>Conditional Access</span><span>Bicep</span><span>Azure Functions</span><span>Monitoring</span>
+        </div>
+        <a class="writeup-link" href="https://github.com/geostebovik/geoste-portfolio/blob/main/ai-103/phase2-writeup.md" target="_blank" rel="noopener">Read the write-up on GitHub →</a>
+      </article>
+
+      <article class="writeup-card">
+        <div class="writeup-eyebrow">Phase 1 · The agent</div>
+        <h3 class="writeup-title">An AI agent on Azure AI Foundry that writes marketing text and checks its own work</h3>
+        <p class="writeup-text">
+          An orchestrator agent drafts product text against a fact sheet, then audits its
+          own image for legibility, brand colour and accuracy. It was tested against a
+          written answer key: in the final 120 runs every result matched, with no crashes.
+          The one flaw that remains is stated plainly, along with what a reviewer should
+          trust and what to check.
+        </p>
+        <div class="writeup-tags">
+          <span>AI Foundry</span><span>Agents</span><span>Evaluation</span><span>Computer vision</span><span>Python</span>
+        </div>
+        <a class="writeup-link" href="https://github.com/geostebovik/geoste-portfolio/blob/main/ai-103/m7-writeup.md" target="_blank" rel="noopener">Read the write-up on GitHub →</a>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-header">
+      <span class="section-number">02</span>
       <h2 class="section-title">What it does</h2>
     </div>
     <p class="body-text">
@@ -439,7 +551,7 @@
 
   <section class="section">
     <div class="section-header">
-      <span class="section-number">02</span>
+      <span class="section-number">03</span>
       <h2 class="section-title">Milestones</h2>
     </div>
     <div class="milestone-list">
@@ -505,10 +617,13 @@
       </div>
 
     </div>
+    <p class="milestone-note">M10–M14 (no keys anywhere, the Azure Function app, private networking,
+      Conditional Access, and deploys with tracing and alerts) are covered in the
+      Phase 2 write-up above.</p>
   </section>
 
   <footer>
-    <div class="footer-brand">oste<span>bovik</span>.net · AI-103 · Phase 1 complete · Phase 2 in progress</div>
+    <div class="footer-brand">oste<span>bovik</span>.net · AI-103 · Phase 1 and Phase 2 complete</div>
     <ul class="footer-links">
       <li><a href="/">Home</a></li>
       <li><a href="https://github.com/geostebovik/geoste-portfolio/tree/main/ai-103" target="_blank">GitHub</a></li>

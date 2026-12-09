@@ -2,7 +2,7 @@
 
 ---
 
-> ## CURRENT MILESTONE: **Phase 2 complete** (M8-M14) — next: the write-ups (AI-103 study paused 2026-11-09; Phase 3 closed 2026-11-09)
+> ## CURRENT MILESTONE: **Phase 2 complete** (M8-M14); write-ups published 2026-12-09 — next: Row 10, then Maintenance (STATUS.md "## Lifecycle") (AI-103 study paused 2026-11-09; Phase 3 closed 2026-11-09)
 >
 > **This line is the single source of truth for "where are we".** Nothing else
 > — not the project instructions, not a scheduled task, not the portfolio site
@@ -52,7 +52,7 @@ update and the AI-103 exam.
 | M12 | Networking: private endpoints, storage firewall | **Done 2026-10-12**: built and proven 2026-10-10; evidence captured and torn down 2026-10-12 (Bicep and the free VNet skeleton kept) |
 | M13 | Conditional Access | **Done 2026-10-26**: tested 2026-10-09; rollback (C9) 2026-10-26: the five policies deleted, security defaults back on, admin and break-glass sign-ins asked for MFA |
 | M14 | Operate: tracing, alerts, GitHub deploys over OIDC | **All three done-when items shown, 2026-10-13**: a push deploys the Function over OIDC (Oct 12); a parked upload fires an alert, and its email arrives (Oct 12; email fixed Oct 13); a traced upload shows every step, the three tools by name (Oct 13). Gerard ticks it |
-| Write-ups | Phase 2 write-up, then one joint push with the M7 write-up | Readers dropped 2026-10-24. Gerard's own "In short" critiqued 2026-10-26; next it moves into both drafts, then the push. **2026-11-09 (Gerard): publish as links to the GitHub copy**; the site's AI page gets a summary card per write-up and `/ai-103/*` stays 404. About 1.5-2 h, one session |
+| Write-ups | Phase 2 write-up, then one joint push with the M7 write-up | Readers dropped 2026-10-24. Gerard's own "In short" critiqued 2026-10-26; next it moves into both drafts, then the push. **2026-11-09 (Gerard): publish as links to the GitHub copy**; the site's AI page gets a summary card per write-up and `/ai-103/*` stays 404. About 1.5-2 h, one session. **DONE 2026-12-09:** published as `phase2-writeup.md` and `m7-writeup.md`, with two cards on `/ai-foundry/` |
 | Site | ostebovik.net's AI page updated to match | After the push |
 | Exam | AI-103 | **Study active from 2026-10-19**: the official practice assessment showed the project alone won't carry the exam. Weekly `[study]` items from the AI-103 Gap Map. Booked on a milestone, not a date: after a comfortable retake of the official practice assessment (Gerard, 2026-10-19). **PAUSED 2026-11-09 (Gerard)** until AI-103 leaves beta; the practice assessment is on AI Skills Navigator (`aka.ms/AI103-PA`) |
 
@@ -444,4 +444,4 @@ closed.)*
 | Session checklists; the M7 backlog | `m7-orientation.md` |
 | A milestone's pre-build survey and probe results | `m10-prep.md`, `m11-prep.md` |
 | Why Phase 2 looks the way it does | Claude project doc `claude/2026-09-16-phase2-plan-review.md` |
-| The M7 write-up | `m7-writeup-draft.md` |
+| The M7 write-up | `m7-writeup.md` (renamed from `m7-writeup-draft.md` 2026-12-09) |

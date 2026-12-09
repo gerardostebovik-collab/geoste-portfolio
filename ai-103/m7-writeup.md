@@ -95,15 +95,18 @@ STILL OPEN BEFORE PUBLISHING:
   his own "In short", 2026-10-26 (entry above).
   *(Earlier note follows.)* Outside readers for "In short". Requests went out 2026-10-13, and one reply
   is in. The full record, and Gerard's decision on how to handle it, is in
-  phase2-writeup-draft.md's header under OUTSIDE READERS (one record for both
+  phase2-writeup.md's header under OUTSIDE READERS (one record for both
   pages). What it means for this page: "IIP" and "seventh and final milestone"
   stopped the reader (internal labels this page never defines), "copy" needed
   a guess, and the "deciding what to trust" point didn't come across. No
   change to "In short" until the other replies are in. *(Superseded
   2026-10-15: "In short" was rewritten that day; see the next entry.)*
-- At publish time: an "On this page" link list at the top, and the evidence
-  table's repo-relative paths turned into GitHub links.
-- The group push with Phase 2. *(The "two stale site lines" once listed here were
+- ~~At publish time: an "On this page" link list at the top, and the evidence
+  table's repo-relative paths turned into GitHub links.~~
+- ~~The group push with Phase 2.~~ DONE 2026-12-09 (Claude made the edits;
+  Gerard approved the push): both items, in one push with Phase 2; the file renamed from
+  m7-writeup-draft.md, and linked from the site's AI page. The session log
+  row now points to STATUS-archive-m7.md, where the Sep 2-16 entries moved. *(The "two stale site lines" once listed here were
   fixed on 2026-09-21 in `5fccd4a`. Corrected 2026-09-28.)*
 
 "IN SHORT" REWRITTEN, 2026-10-15 (Claude drafted from Reader 1's feedback;
@@ -127,6 +130,26 @@ significant and leads into the next section. He plans to ask a few people
 for an outside read before publishing. The Sep 16 rework (Claude) changed
 bullets 2 to 4 because their figures changed; he approved them the same day.
 -->
+
+**On this page**
+
+- [In short](#in-short)
+- [Terms used on this page](#terms-used-on-this-page)
+- [The scenario](#the-scenario)
+- [Architecture](#architecture)
+- [Seven decisions worth showing](#seven-decisions-worth-showing)
+  - [1. When prompt edits kept breaking other checks, split the prompt](#1-when-prompt-edits-kept-breaking-other-checks-split-the-prompt)
+  - [2. Keep the model for perception, and do the judgment with arithmetic](#2-keep-the-model-for-perception-and-do-the-judgment-with-arithmetic)
+  - [3. Give the drafting agent the same source the grader uses](#3-give-the-drafting-agent-the-same-source-the-grader-uses)
+  - [4. Choose the judge model on evidence](#4-choose-the-judge-model-on-evidence)
+  - [5. Judge acceptance on pass/fail, and never count arithmetic as a model answer](#5-judge-acceptance-on-passfail-and-never-count-arithmetic-as-a-model-answer)
+  - [6. Reject the better-scoring wording when it breaks another check](#6-reject-the-better-scoring-wording-when-it-breaks-another-check)
+  - [7. Treat everything the model receives as the prompt, including the schema](#7-treat-everything-the-model-receives-as-the-prompt-including-the-schema)
+- [Where M7's acceptance test stands](#where-m7s-acceptance-test-stands)
+- [Known limits, stated plainly](#known-limits-stated-plainly)
+- [Lessons worth keeping](#lessons-worth-keeping)
+- [How this was built](#how-this-was-built)
+- [Evidence](#evidence)
 
 ## In short
 
@@ -554,22 +577,22 @@ say.
 
 | What | Where |
 |---|---|
-| Acceptance test, passing run | `results/20260915-184006_orchestrator_stability.json` · `a915217` |
-| Acceptance test re-run, failed | `results/20260915-111227_orchestrator_stability.json` · `d46353d` |
-| Docstring test, Run 1 (description sent) | `results/20260915-130108_fixture_stability.json` · `7c9c305` |
-| Docstring test, Run 2 (no description) | `results/20260915-141917_fixture_stability.json` · `0dffc01` |
-| Colour repeat, pre-registered | `results/20260916-102211_fixture_stability.json` · `c5dc05e` |
-| Earlier acceptance test (superseded) | `results/20260911-142437_orchestrator_stability.json` · `8c57001` |
-| Condition A (wording shipped) | `results/20260914-134557_fixture_stability.json` · `9a3c605` |
-| Condition B (rejected) | `results/20260914-150649_fixture_stability.json` · `dc66d5d` |
-| Sep 11 baseline | `results/20260911-113242_fixture_stability.json` · `59f4ba3` |
-| Colour recount, line by line | `scripts/analyze_absent_color_fragments.py` |
-| Answer key | `content-items-plan.md` |
-| Full session log | `STATUS.md` (Sep 2–16) |
+| Acceptance test, passing run | [`results/20260915-184006_orchestrator_stability.json`](scripts/results/20260915-184006_orchestrator_stability.json) · [`a915217`](https://github.com/geostebovik/geoste-portfolio/commit/a915217) |
+| Acceptance test re-run, failed | [`results/20260915-111227_orchestrator_stability.json`](scripts/results/20260915-111227_orchestrator_stability.json) · [`d46353d`](https://github.com/geostebovik/geoste-portfolio/commit/d46353d) |
+| Docstring test, Run 1 (description sent) | [`results/20260915-130108_fixture_stability.json`](scripts/results/20260915-130108_fixture_stability.json) · [`7c9c305`](https://github.com/geostebovik/geoste-portfolio/commit/7c9c305) |
+| Docstring test, Run 2 (no description) | [`results/20260915-141917_fixture_stability.json`](scripts/results/20260915-141917_fixture_stability.json) · [`0dffc01`](https://github.com/geostebovik/geoste-portfolio/commit/0dffc01) |
+| Colour repeat, pre-registered | [`results/20260916-102211_fixture_stability.json`](scripts/results/20260916-102211_fixture_stability.json) · [`c5dc05e`](https://github.com/geostebovik/geoste-portfolio/commit/c5dc05e) |
+| Earlier acceptance test (superseded) | [`results/20260911-142437_orchestrator_stability.json`](scripts/results/20260911-142437_orchestrator_stability.json) · [`8c57001`](https://github.com/geostebovik/geoste-portfolio/commit/8c57001) |
+| Condition A (wording shipped) | [`results/20260914-134557_fixture_stability.json`](scripts/results/20260914-134557_fixture_stability.json) · [`9a3c605`](https://github.com/geostebovik/geoste-portfolio/commit/9a3c605) |
+| Condition B (rejected) | [`results/20260914-150649_fixture_stability.json`](scripts/results/20260914-150649_fixture_stability.json) · [`dc66d5d`](https://github.com/geostebovik/geoste-portfolio/commit/dc66d5d) |
+| Sep 11 baseline | [`results/20260911-113242_fixture_stability.json`](scripts/results/20260911-113242_fixture_stability.json) · [`59f4ba3`](https://github.com/geostebovik/geoste-portfolio/commit/59f4ba3) |
+| Colour recount, line by line | [`scripts/analyze_absent_color_fragments.py`](scripts/analyze_absent_color_fragments.py) |
+| Answer key | [`content-items-plan.md`](iip-docs/m7-riverside-hardware/content-items-plan.md) |
+| Full session log | [`STATUS-archive-m7.md`](STATUS-archive-m7.md) (Sep 2–16; moved out of `STATUS.md` after M7 closed) |
 
 Each results file listed here records its commit, whether the working tree
 was clean, and the model deployments. The files from Sep 11 onward also
 record the prompt text that actually ran. Those from the Sep 15 docstring
 test onward also record the whole output schema that was sent to the model.
-All of them are committed under `ai-103/scripts/results/` in the public
+All of them are committed under [`ai-103/scripts/results/`](scripts/results/) in the public
 repository.
